@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-hero-from: #6ca6e8;
+  --color-hero-to: #76b5f0;
+  --color-lime: #e1fc69;
+  --color-lime-ink: #111827;
+  --color-royal: #144685;
+  --color-royal-light: #1e5ca8;
+  --color-royal-deep: #0f3568;
+  --color-crystal: #38bdf8;
+  --color-canvas-tint: #f4f8fd;
+  --color-ink-heading: #0f2442;
+  --color-ink-body: #4b607f;
+}
+
+:root {
+  --clinic-hero-from: #6ca6e8;
+  --clinic-hero-to: #76b5f0;
+  --clinic-accent-lime: #e1fc69;
+  --clinic-royal-from: #144685;
+  --clinic-royal-to: #1e5ca8;
+  --clinic-ink-heading: #0f2442;
+  --clinic-ink-body: #4b607f;
+}
+
+html {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: var(--clinic-ink-heading);
+  background-color: #f2faf9;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: radial-gradient(circle at 12% 8%, #e4f6f4 0%, #f4f8fd 48%, #ffffff 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Smooth Lenis baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Edge-fade utility for blended imagery */
+.mask-radial-soft {
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.mask-bottom-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f8fd;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9d2ee;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e5ca8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
