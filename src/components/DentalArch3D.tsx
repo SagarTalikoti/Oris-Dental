@@ -1,7 +1,9 @@
-import { useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useEffect, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+
+const SHARED_TOOTH_GEOMETRY = new THREE.CapsuleGeometry(0.5, 0.65, 8, 16);
 
 export interface ToothSpec {
   id: number;
@@ -101,24 +103,32 @@ function ToothMesh({
   onHover: (spec: ToothSpec | null) => void;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const invalidate = useThree((s) => s.invalidate);
   const targetScale = hovered ? 1.12 : selected ? 1.06 : 1;
+
+  useEffect(() => {
+    invalidate();
+  }, [selected, hovered, invalidate]);
 
   useFrame((_, delta) => {
     if (!meshRef.current) return;
     const alpha = Math.min(1, delta * 10);
-    const s = THREE.MathUtils.lerp(meshRef.current.scale.x, spec.scale[0] * targetScale, alpha);
-    const sy = THREE.MathUtils.lerp(meshRef.current.scale.y, spec.scale[1] * targetScale, alpha);
-    const sz = THREE.MathUtils.lerp(meshRef.current.scale.z, spec.scale[2] * targetScale, alpha);
+    const tx = spec.scale[0] * targetScale;
+    const ty = spec.scale[1] * targetScale;
+    const tz = spec.scale[2] * targetScale;
+    const s = THREE.MathUtils.lerp(meshRef.current.scale.x, tx, alpha);
+    const sy = THREE.MathUtils.lerp(meshRef.current.scale.y, ty, alpha);
+    const sz = THREE.MathUtils.lerp(meshRef.current.scale.z, tz, alpha);
     meshRef.current.scale.set(s, sy, sz);
+    if (Math.abs(s - tx) > 0.001 || Math.abs(sy - ty) > 0.001 || Math.abs(sz - tz) > 0.001) {
+      invalidate();
+    }
   });
-
-  // Rounded sculpted tooth crown geometry
-  const geometry = useMemo(() => new THREE.CapsuleGeometry(0.5, 0.65, 8, 18), []);
 
   return (
     <mesh
       ref={meshRef}
-      geometry={geometry}
+      geometry={SHARED_TOOTH_GEOMETRY}
       position={spec.position}
       rotation={[0, spec.rotationY, 0]}
       scale={spec.scale}
@@ -167,12 +177,18 @@ function ArchScene({
   const upperGroupRef = useRef<THREE.Group>(null);
   const lowerGroupRef = useRef<THREE.Group>(null);
   const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const invalidate = useThree((s) => s.invalidate);
+
+  useEffect(() => {
+    invalidate();
+  }, [openBite, invalidate]);
 
   useFrame((_, delta) => {
     const alpha = Math.min(1, delta * 6);
     const targetUpperRot = openBite ? -0.18 : 0;
     const targetLowerRot = openBite ? 0.34 : 0;
     const targetLowerY = openBite ? -0.18 : 0;
+    let moving = false;
 
     if (upperGroupRef.current) {
       upperGroupRef.current.rotation.x = THREE.MathUtils.lerp(
@@ -180,6 +196,7 @@ function ArchScene({
         targetUpperRot,
         alpha
       );
+      if (Math.abs(upperGroupRef.current.rotation.x - targetUpperRot) > 0.001) moving = true;
     }
     if (lowerGroupRef.current) {
       lowerGroupRef.current.rotation.x = THREE.MathUtils.lerp(
@@ -192,7 +209,14 @@ function ArchScene({
         targetLowerY,
         alpha
       );
+      if (
+        Math.abs(lowerGroupRef.current.rotation.x - targetLowerRot) > 0.001 ||
+        Math.abs(lowerGroupRef.current.position.y - targetLowerY) > 0.001
+      ) {
+        moving = true;
+      }
     }
+    if (moving) invalidate();
   });
 
   const handleHover = (spec: ToothSpec | null) => {
@@ -211,7 +235,7 @@ function ArchScene({
       <pointLight position={[0, 1.5, 2.5]} intensity={1.2} color="#E0F2FE" />
 
       {/* Local procedural reflections without external HDR network requests */}
-      <Environment resolution={128}>
+      <Environment resolution={64}>
         <Lightformer
           form="ring"
           intensity={2}
@@ -289,9 +313,10 @@ export default function DentalArch3D({
 }) {
   return (
     <Canvas
-      dpr={[1, 2]}
+      frameloop="demand"
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0.35, 4.35], fov: 40 }}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       className="h-full w-full touch-pan-y"
     >
       <ArchScene

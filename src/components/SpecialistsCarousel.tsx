@@ -24,7 +24,7 @@ export function SpecialistsCarousel() {
   const formattedTotal = String(total).padStart(2, '0');
 
   return (
-    <section id="specialists" className="mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
+    <section id="specialists" className="section-lazy mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
       <div className="grid items-stretch gap-10 lg:grid-cols-12">
         {/* Left 4 Cols */}
         <div className="flex flex-col justify-between lg:col-span-4">
@@ -40,6 +40,10 @@ export function SpecialistsCarousel() {
                     key={doc.id}
                     src={doc.image}
                     alt={doc.name}
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
                     className="inline-block h-9 w-9 rounded-full border-2 border-white object-cover shadow-xs"
                   />
                 ))}
@@ -100,13 +104,16 @@ export function SpecialistsCarousel() {
                 >
                   {/* Portrait container */}
                   <div className="relative h-72 overflow-hidden bg-[#EEF4FB]">
-                    <span className="absolute top-3.5 left-3.5 z-10 rounded-full border border-[#144685]/12 bg-white/90 px-3 py-1 text-xs font-semibold text-[#144685] backdrop-blur-md">
+                    <span className="absolute top-3.5 left-3.5 z-10 rounded-full border border-[#144685]/12 bg-white/95 px-3 py-1 text-xs font-semibold text-[#144685] lg:bg-white/90 lg:backdrop-blur-md">
                       {doc.role}
                     </span>
                     <img
                       src={doc.image}
                       alt={doc.name}
+                      width={480}
+                      height={560}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -145,6 +152,9 @@ export function SpecialistsCarousel() {
               <img
                 src={selectedDoctor.image}
                 alt={selectedDoctor.name}
+                width={480}
+                height={560}
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_14%]"
               />
               <span className="absolute top-4 left-4 rounded-full bg-[#144685] px-3.5 py-1 text-xs font-semibold text-white">

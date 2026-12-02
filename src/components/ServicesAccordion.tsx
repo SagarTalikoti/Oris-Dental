@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Calendar } from 'lucide-react';
-import { clinicConfig } from '../config/clinicConfig';
+import { clinicConfig, getResponsiveWebpSrcSet } from '../config/clinicConfig';
 import { useClinic } from '../context/ClinicContext';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 
 const ACCORDION_SPRING = {
   type: 'spring' as const,
@@ -13,10 +14,11 @@ const ACCORDION_SPRING = {
 
 export function ServicesAccordion() {
   const { scrollToConsultation, formatPrice } = useClinic();
+  const isDesktop = useIsDesktop(1024);
   const [activeIndex, setActiveIndex] = useState(2); // Default: Implantology
 
   return (
-    <section id="services" className="mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
+    <section id="services" className="section-lazy mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
       {/* Header */}
       <div className="mx-auto max-w-2xl text-center">
         <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#1E5CA8] uppercase">
@@ -30,8 +32,9 @@ export function ServicesAccordion() {
         </p>
       </div>
 
-      {/* Desktop 5-Card Horizontal Spring-Expanding Accordion */}
-      <div className="mt-12 hidden h-[440px] gap-3.5 lg:flex">
+      {isDesktop ? (
+        /* Desktop 5-Card Horizontal Spring-Expanding Accordion */
+        <div className="mt-12 flex h-[440px] gap-3.5">
         {clinicConfig.services.map((service, idx) => {
           const isActive = activeIndex === idx;
           return (
@@ -72,8 +75,13 @@ export function ServicesAccordion() {
                   >
                     <img
                       src={service.image}
+                      srcSet={getResponsiveWebpSrcSet(service.image)}
+                      sizes="(max-width: 1023px) 144px, 224px"
+                      width={640}
+                      height={640}
                       alt={service.title}
                       loading="lazy"
+                      decoding="async"
                       className={`object-contain transition-transform duration-500 [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,#000_68%,transparent_100%)] ${
                         isActive ? 'h-56 w-56 scale-105' : 'h-40 w-40'
                       }`}
@@ -126,10 +134,10 @@ export function ServicesAccordion() {
             </motion.div>
           );
         })}
-      </div>
-
-      {/* Mobile & Tablet Vertical Expanding Accordion */}
-      <div className="mt-10 flex flex-col gap-3 lg:hidden">
+        </div>
+      ) : (
+        /* Mobile & Tablet Vertical Expanding Accordion */
+        <div className="mt-10 flex flex-col gap-3">
         {clinicConfig.services.map((service, idx) => {
           const isActive = activeIndex === idx;
           return (
@@ -160,8 +168,13 @@ export function ServicesAccordion() {
                     <div className="flex flex-col items-center gap-4 px-5 pb-6 sm:flex-row">
                       <img
                         src={service.image}
+                        srcSet={getResponsiveWebpSrcSet(service.image)}
+                        sizes="144px"
+                        width={380}
+                        height={380}
                         alt={service.title}
                         loading="lazy"
+                        decoding="async"
                         className="h-36 w-36 shrink-0 object-contain [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,#000_68%,transparent_100%)]"
                       />
                       <div>
@@ -184,7 +197,8 @@ export function ServicesAccordion() {
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
 
       {/* Centered Royal-Blue Pill CTA */}
       <div className="mt-10 flex justify-center">

@@ -9,12 +9,42 @@
       name="description"
       content="Oris Dental delivers bespoke cosmetic dentistry, 3D-guided dental implants, clear aligner orthodontics, and laser whitening with international clinical excellence."
     />
+
+    <!-- Preconnect font origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload ONLY the viewport-appropriate critical Hero LCP image -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/hero-happy-patient-420.webp"
+      media="(max-width: 1023px)"
+      fetchpriority="high"
     />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/hero-implant-crew-880.webp"
+      media="(min-width: 1024px)"
+      fetchpriority="high"
+    />
+
+    <!-- Non-render-blocking Google Fonts with font-display=swap -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      />
+    </noscript>
   </head>
   <body class="bg-[#F2FAF9] text-[#0F2442] antialiased selection:bg-[#E1FC69] selection:text-[#111827]">
     <div id="root"></div>

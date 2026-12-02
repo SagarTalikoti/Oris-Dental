@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
@@ -11,10 +11,48 @@ import {
 } from 'lucide-react';
 import { clinicConfig } from '../config/clinicConfig';
 import { useClinic } from '../context/ClinicContext';
+import { useIsDesktop } from '../hooks/useIsDesktop';
+
+function DesktopFloatingRenders({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const leftFloatY = useTransform(scrollYProgress, [0, 1], [35, -45]);
+  const rightFloatY = useTransform(scrollYProgress, [0, 1], [-30, 40]);
+
+  return (
+    <>
+      <motion.img
+        src="/images/float-aligners.webp"
+        alt=""
+        aria-hidden="true"
+        width={480}
+        height={480}
+        loading="lazy"
+        decoding="async"
+        style={{ y: prefersReduced ? 0 : leftFloatY }}
+        className="absolute top-6 -left-10 h-56 w-56 object-contain opacity-90 [mask-image:radial-gradient(closest-side_at_50%_50%,#000_55%,transparent_96%)] xl:left-4 xl:h-64 xl:w-64"
+      />
+      <motion.img
+        src="/images/float-crystal-tooth.webp"
+        alt=""
+        aria-hidden="true"
+        width={480}
+        height={480}
+        loading="lazy"
+        decoding="async"
+        style={{ y: prefersReduced ? 0 : rightFloatY }}
+        className="absolute right-2 bottom-6 h-56 w-56 object-contain opacity-90 [mask-image:radial-gradient(closest-side_at_50%_50%,#000_55%,transparent_96%)] xl:right-8 xl:h-64 xl:w-64"
+      />
+    </>
+  );
+}
 
 export function ConsultationSection() {
   const { bookingPrefill } = useClinic();
-  const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop(1024);
   const sectionRef = useRef<HTMLElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -34,6 +72,7 @@ export function ConsultationSection() {
   }, [bookingPrefill]);
 
   useEffect(() => {
+    if (!serviceOpen) return;
     const onPointerDown = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setServiceOpen(false);
@@ -48,14 +87,7 @@ export function ConsultationSection() {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const leftFloatY = useTransform(scrollYProgress, [0, 1], [35, -45]);
-  const rightFloatY = useTransform(scrollYProgress, [0, 1], [-30, 40]);
+  }, [serviceOpen]);
 
   const estimatedCost = bookingPrefill.estimateSummary || 'Standard consultation';
 
@@ -119,31 +151,16 @@ export function ConsultationSection() {
     <section
       id="consultation"
       ref={sectionRef}
-      className="relative bg-white py-20 sm:py-28"
+      className="section-lazy relative bg-white py-20 sm:py-28"
     >
       {/* Decorative background & floating parallax renders clipped safely without clipping dropdown */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Subtle radial ice-blue ambient glows */}
-        <div className="absolute top-10 -left-24 h-80 w-80 rounded-full bg-[#38BDF8]/12 blur-3xl" />
-        <div className="absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-[#6CA6E8]/15 blur-3xl" />
+        {/* Subtle radial ice-blue ambient glows (desktop only to reduce mobile overdraw) */}
+        <div className="hidden lg:block absolute top-10 -left-24 h-80 w-80 rounded-full bg-[#38BDF8]/12 blur-3xl" />
+        <div className="hidden lg:block absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-[#6CA6E8]/15 blur-3xl" />
 
-        {/* Floating Parallax 3D Renders */}
-        <motion.img
-          src="/images/float-aligners.png"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          style={{ y: prefersReduced ? 0 : leftFloatY }}
-          className="absolute top-6 -left-10 hidden h-56 w-56 object-contain opacity-90 [mask-image:radial-gradient(closest-side_at_50%_50%,#000_55%,transparent_96%)] lg:block xl:left-4 xl:h-64 xl:w-64"
-        />
-        <motion.img
-          src="/images/float-crystal-tooth.png"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          style={{ y: prefersReduced ? 0 : rightFloatY }}
-          className="absolute right-2 bottom-6 hidden h-56 w-56 object-contain opacity-90 [mask-image:radial-gradient(closest-side_at_50%_50%,#000_55%,transparent_96%)] lg:block xl:right-8 xl:h-64 xl:w-64"
-        />
+        {/* Floating Parallax 3D Renders (desktop only) */}
+        {isDesktop && <DesktopFloatingRenders sectionRef={sectionRef} />}
       </div>
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-8">

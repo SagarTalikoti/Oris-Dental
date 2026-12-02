@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Rotate3d, Check, BadgeCheck, ArrowRight } from 'lucide-react';
 import { clinicConfig, GoalOption, MethodOption } from '../config/clinicConfig';
@@ -55,6 +55,28 @@ export function TreatmentCalculator({ compact = false }: { compact?: boolean }) 
   const [selectedTeeth, setSelectedTeeth] = useState<number[]>([6, 11]);
   const [openBite, setOpenBite] = useState(false);
   const [hoveredTooth, setHoveredTooth] = useState<ToothSpec | null>(null);
+  const [shouldLoad3D, setShouldLoad3D] = useState(compact);
+  const archContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (shouldLoad3D) return;
+    const node = archContainerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad3D(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad3D(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoad3D]);
 
   const selectedGoal = clinicConfig.calculator.goals.find((g) => g.id === goalId) ?? clinicConfig.calculator.goals[0];
   const selectedMethod = clinicConfig.calculator.methods.find((m) => m.id === methodId) ?? clinicConfig.calculator.methods[0];
@@ -145,7 +167,7 @@ export function TreatmentCalculator({ compact = false }: { compact?: boolean }) 
   return (
     <section
       id="calculator"
-      className={`mx-auto max-w-[1400px] px-4 sm:px-8 ${compact ? 'py-6' : 'py-16 sm:py-24'}`}
+      className={`section-lazy mx-auto max-w-[1400px] px-4 sm:px-8 ${compact ? 'py-6' : 'py-16 sm:py-24'}`}
     >
       {/* Header */}
       <div className="mx-auto max-w-2xl text-center">
@@ -163,7 +185,7 @@ export function TreatmentCalculator({ compact = false }: { compact?: boolean }) 
       {/* 3-Column Interactive Dashboard */}
       <div className="mt-12 grid gap-5 rounded-[34px] bg-[#1B5294] p-4 text-white shadow-[0_28px_72px_rgba(20,70,133,0.24)] sm:p-6 lg:grid-cols-12">
         {/* COLUMN 1: Controls */}
-        <div className="flex flex-col gap-5 rounded-[26px] bg-white/8 p-5 backdrop-blur-md lg:col-span-4">
+        <div className="flex flex-col gap-5 rounded-[26px] bg-white/8 p-5 lg:backdrop-blur-md lg:col-span-4">
           {/* 01. Select goals */}
           <div>
             <div className="text-xs font-bold tracking-[0.15em] text-sky-200 uppercase">
@@ -323,22 +345,34 @@ export function TreatmentCalculator({ compact = false }: { compact?: boolean }) 
             )}
           </div>
 
-          {/* 3D Canvas */}
-          <div className="relative h-[290px] w-full sm:h-[330px]">
-            <Suspense
-              fallback={
-                <div className="flex h-full w-full items-center justify-center rounded-2xl bg-white/5 text-xs text-sky-100/75">
-                  Loading 3D Dental Arch...
-                </div>
-              }
-            >
-              <DentalArch3D
-                selectedTeeth={selectedTeeth}
-                onToggleTooth={toggleTooth}
-                openBite={openBite}
-                onHoverTooth={setHoveredTooth}
-              />
-            </Suspense>
+          {/* 3D Canvas (mounts near viewport so initial load doesn't pay Three.js boot cost) */}
+          <div ref={archContainerRef} className="relative h-[290px] w-full sm:h-[330px]">
+            {shouldLoad3D ? (
+              <Suspense
+                fallback={
+                  <div className="flex h-full w-full items-center justify-center rounded-2xl bg-white/5 text-xs text-sky-100/75">
+                    Loading 3D Dental Arch...
+                  </div>
+                }
+              >
+                <DentalArch3D
+                  selectedTeeth={selectedTeeth}
+                  onToggleTooth={toggleTooth}
+                  openBite={openBite}
+                  onHoverTooth={setHoveredTooth}
+                />
+              </Suspense>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShouldLoad3D(true)}
+                className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 text-xs font-medium text-sky-100/80 transition-colors hover:bg-white/10"
+              >
+                <Rotate3d className="h-6 w-6 text-[#E1FC69]" />
+                <span>Interactive 3D Dental Arch</span>
+                <span className="text-[11px] text-sky-200/70">Tap or scroll to activate</span>
+              </button>
+            )}
           </div>
 
           {/* Bottom View Toggles */}
@@ -427,6 +461,10 @@ export function TreatmentCalculator({ compact = false }: { compact?: boolean }) 
                     <img
                       src={doc.image}
                       alt={doc.name}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
                       className="h-10 w-10 shrink-0 rounded-full object-cover object-top"
                     />
                     <div className="min-w-0">

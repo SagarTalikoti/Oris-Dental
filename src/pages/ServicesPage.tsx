@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock } from 'lucide-react';
-import { clinicConfig } from '../config/clinicConfig';
+import { clinicConfig, getResponsiveWebpSrcSet } from '../config/clinicConfig';
 import { useClinic } from '../context/ClinicContext';
 import { ConsultationSection } from '../components/ConsultationSection';
 
@@ -79,6 +79,11 @@ export function ServicesPage() {
             <div className="flex justify-center lg:col-span-5">
               <img
                 src={activeService.image}
+                srcSet={getResponsiveWebpSrcSet(activeService.image)}
+                sizes="(max-width: 640px) 288px, 352px"
+                width={640}
+                height={640}
+                decoding="async"
                 alt={activeService.title}
                 className="h-72 w-72 object-contain [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,#000_68%,transparent_100%)] sm:h-88 sm:w-88"
               />
@@ -208,8 +213,13 @@ export function ServicesPage() {
                   <div className="my-6 flex justify-center">
                     <img
                       src={service.image}
+                      srcSet={getResponsiveWebpSrcSet(service.image)}
+                      sizes="176px"
+                      width={380}
+                      height={380}
                       alt={service.title}
                       loading="lazy"
+                      decoding="async"
                       className="h-44 w-44 object-contain transition-transform duration-300 group-hover:scale-105 [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,#000_68%,transparent_100%)]"
                     />
                   </div>

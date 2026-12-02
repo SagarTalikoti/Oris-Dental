@@ -212,7 +212,7 @@ export const clinicConfig = {
         'Ultra-thin hand-layered porcelain veneers and biomimetic bonding crafted to match your facial proportions.',
       fullDescription:
         'Our Digital Smile Design protocol maps your facial symmetry, lip dynamics, and natural enamel translucency before touching a single tooth. You preview and test-drive your bespoke veneers in 3D before final ceramic fabrication.',
-      image: '/images/service-aesthetic.png',
+      image: '/images/service-aesthetic-640.webp',
       startingPriceUsd: 1450,
       durationLabel: '2 visits · 10 days',
       highlights: [
@@ -247,7 +247,7 @@ export const clinicConfig = {
         'AI-simulated clear aligners and discreet lingual orthodontics engineered for predictable, fast arch harmony.',
       fullDescription:
         'Move teeth gently with medical-grade smart-track aligners backed by 3D root-position CBCT modeling. Track weekly micro-movements through our concierge app with minimal in-clinic visits.',
-      image: '/images/service-orthodontics.png',
+      image: '/images/service-orthodontics-640.webp',
       startingPriceUsd: 3400,
       durationLabel: '4–9 months',
       highlights: [
@@ -282,7 +282,7 @@ export const clinicConfig = {
         '3D computer-guided titanium & ceramic implants restoring natural bite force and seamless gum aesthetics.',
       fullDescription:
         'Using low-dose 3D CBCT imaging and surgical guides milled to 0.1mm tolerances, our implantologists place biocompatible Swiss Straumann and zirconia implants with keyhole comfort and rapid osseointegration.',
-      image: '/images/service-implantology.png',
+      image: '/images/service-implantology-640.webp',
       startingPriceUsd: 2600,
       durationLabel: '1-day guided placement',
       highlights: [
@@ -317,7 +317,7 @@ export const clinicConfig = {
         'Cold-light medical LED brightening paired with nano-hydroxyapatite remineralization for up to 8 shades lift.',
       fullDescription:
         'Forget harsh peroxide strips. Our cold-LED clinical activation system uses buffered pH-neutral gel followed by nano-hydroxyapatite enamel sealing to brighten deeply while strengthening tooth structure.',
-      image: '/images/service-whitening.png',
+      image: '/images/service-whitening-640.webp',
       startingPriceUsd: 590,
       durationLabel: '60-minute single visit',
       highlights: [
@@ -352,7 +352,7 @@ export const clinicConfig = {
         'Painless wisdom tooth microsurgery, gum sculpting, and PRF biologics that accelerate natural healing.',
       fullDescription:
         'Every surgical procedure integrates piezoelectric ultrasonic bone instruments and Platelet-Rich Fibrin (PRF) harvested naturally from your own healing factors to minimize swelling and halve recovery time.',
-      image: '/images/service-surgical.png',
+      image: '/images/service-surgical-640.webp',
       startingPriceUsd: 850,
       durationLabel: '45-minute microsurgery',
       highlights: [
@@ -388,7 +388,7 @@ export const clinicConfig = {
       category: 'Endodontics',
       bio: 'Microscope-guided root therapy & pain-free biomimetic preservation for complex restorative cases.',
       practicingSince: 2014,
-      image: '/images/doc-1.jpg',
+      image: '/images/doc-1.webp',
       credentials: ['DDS, Columbia University', 'Master of Endodontics, Zurich', 'AAE Board Certified'],
       languages: ['English', 'French', 'Russian'],
       education: 'Columbia University College of Dental Medicine',
@@ -400,7 +400,7 @@ export const clinicConfig = {
       category: 'Implantology',
       bio: 'Specializes in 3D CBCT guided full-arch reconstruction and immediate-load ceramic implants.',
       practicingSince: 2011,
-      image: '/images/doc-2.jpg',
+      image: '/images/doc-2.webp',
       credentials: ['DMD, Harvard School of Dental Medicine', 'ITI Fellow', 'Dipl. Oral Implantology'],
       languages: ['English', 'German'],
       education: 'Harvard School of Dental Medicine',
@@ -412,7 +412,7 @@ export const clinicConfig = {
       category: 'Orthodontics',
       bio: 'Digital clear-aligner architect designing balanced facial profiles and airway-friendly arches.',
       practicingSince: 2016,
-      image: '/images/doc-3.jpg',
+      image: '/images/doc-3.webp',
       credentials: ['DDS, UCSF', 'Diamond Apex Aligner Provider', 'MSc Craniofacial Orthopedics'],
       languages: ['English', 'Mandarin'],
       education: 'University of California, San Francisco',
@@ -424,7 +424,7 @@ export const clinicConfig = {
       category: 'Surgery',
       bio: 'Microsurgical gum aesthetics, pinhole soft-tissue grafting, and PRF regenerative bone therapy.',
       practicingSince: 2013,
-      image: '/images/doc-4.jpg',
+      image: '/images/doc-4.webp',
       credentials: ['BDS, King’s College London', 'FDSRCS Eng', 'European Federation of Periodontology'],
       languages: ['English', 'Hindi', 'Arabic'],
       education: 'King’s College London Dental Institute',
@@ -436,7 +436,7 @@ export const clinicConfig = {
       category: 'Aesthetic',
       bio: 'No-prep porcelain veneer artist focusing on ultra-natural enamel light transmission.',
       practicingSince: 2015,
-      image: '/images/doc-5.jpg',
+      image: '/images/doc-5.webp',
       credentials: ['DDS, NYU', 'AACD Accredited Member', 'Digital Smile Design Instructor'],
       languages: ['English', 'Spanish'],
       education: 'New York University College of Dentistry',
@@ -448,7 +448,7 @@ export const clinicConfig = {
       category: 'Surgery',
       bio: 'Piezosurgery specialist for atraumatic extractions, sinus elevation, and zygomatic implants.',
       practicingSince: 2009,
-      image: '/images/doc-6.jpg',
+      image: '/images/doc-6.webp',
       credentials: ['DDS, Karolinska Institutet', 'Fellow Royal College of Surgeons', 'OMS Board'],
       languages: ['English', 'Swedish', 'Norwegian'],
       education: 'Karolinska Institutet, Stockholm',
@@ -460,7 +460,7 @@ export const clinicConfig = {
       category: 'Aesthetic',
       bio: 'Composite bonding and hand-layered Swiss ceramic smile makeovers tailored to lip dynamics.',
       practicingSince: 2017,
-      image: '/images/doc-7.jpg',
+      image: '/images/doc-7.webp',
       credentials: ['DDS, Université Paris Cité', 'ESCD Certified Member'],
       languages: ['English', 'French'],
       education: 'Université Paris Cité',
@@ -472,7 +472,7 @@ export const clinicConfig = {
       category: 'Implantology',
       bio: 'Single-day ceramic zirconia implants and digital full-mouth occlusal rehabilitation.',
       practicingSince: 2012,
-      image: '/images/doc-8.jpg',
+      image: '/images/doc-8.webp',
       credentials: ['BDS, University of Sydney', 'FRACDS', 'EAO Certified Implantologist'],
       languages: ['English'],
       education: 'University of Sydney',
@@ -484,7 +484,7 @@ export const clinicConfig = {
       category: 'Orthodontics',
       bio: 'Adult clear-aligner biomechanics and discreet lingual braces for executive professionals.',
       practicingSince: 2018,
-      image: '/images/doc-9.jpg',
+      image: '/images/doc-9.webp',
       credentials: ['DDS, Tokyo Medical & Dental Univ.', 'MOrth RCS'],
       languages: ['English', 'Japanese'],
       education: 'Tokyo Medical and Dental University',
@@ -496,7 +496,7 @@ export const clinicConfig = {
       category: 'Implantology',
       bio: 'Computer-guided implantology and complex full-arch aesthetics for international patients.',
       practicingSince: 2014,
-      image: '/images/doc-10.jpg',
+      image: '/images/doc-10.webp',
       credentials: ['DDS, Boston University', 'Diplomate ICOI'],
       languages: ['English', 'Arabic'],
       education: 'Boston University Henry M. Goldman School',
@@ -508,7 +508,7 @@ export const clinicConfig = {
       category: 'Aesthetic',
       bio: 'Minimally invasive smile brightening, enamel micro-abrasion, and ultra-thin porcelain.',
       practicingSince: 2018,
-      image: '/images/doc-11.jpg',
+      image: '/images/doc-11.webp',
       credentials: ['BDS, UCL Eastman', 'BACD Full Member'],
       languages: ['English', 'Italian'],
       education: 'UCL Eastman Dental Institute',
@@ -520,7 +520,7 @@ export const clinicConfig = {
       category: 'Endodontics',
       bio: '3D CBCT micro-endodontics and complex retreatment preserving natural tooth roots.',
       practicingSince: 2015,
-      image: '/images/doc-12.jpg',
+      image: '/images/doc-12.webp',
       credentials: ['Dr. med. dent., University of Zurich', 'SSE Specialist'],
       languages: ['English', 'German', 'Swiss German'],
       education: 'University of Zurich',
@@ -532,7 +532,7 @@ export const clinicConfig = {
       category: 'Aesthetic',
       bio: 'Biomimetic adhesive restorations and natural-shade porcelain design with zero bulk.',
       practicingSince: 2016,
-      image: '/images/doc-13.jpg',
+      image: '/images/doc-13.webp',
       credentials: ['DDS, University of Milan', 'Academy of Biomimetic Dentistry'],
       languages: ['English', 'Italian', 'Spanish'],
       education: 'University of Milan',
@@ -544,7 +544,7 @@ export const clinicConfig = {
       category: 'Surgery',
       bio: 'Sedation-assisted third molar microsurgery and guided bone regeneration.',
       practicingSince: 2010,
-      image: '/images/doc-14.jpg',
+      image: '/images/doc-14.webp',
       credentials: ['DDS, MD, University of Pennsylvania', 'AAOMS Fellow'],
       languages: ['English'],
       education: 'University of Pennsylvania',
@@ -556,7 +556,7 @@ export const clinicConfig = {
       category: 'Orthodontics',
       bio: '3D digital smile expansion and accelerated aligner therapy with facial symmetry focus.',
       practicingSince: 2019,
-      image: '/images/doc-15.jpg',
+      image: '/images/doc-15.webp',
       credentials: ['DMD, University of Melbourne', 'ASO Certified'],
       languages: ['English', 'Cantonese', 'Mandarin'],
       education: 'University of Melbourne',
@@ -568,7 +568,7 @@ export const clinicConfig = {
       category: 'Surgery',
       bio: 'Laser-assisted gum contouring and peri-implant tissue sculpting for natural crowns.',
       practicingSince: 2015,
-      image: '/images/doc-16.jpg',
+      image: '/images/doc-16.webp',
       credentials: ['DDS, University of Michigan', 'ABP Diplomate'],
       languages: ['English', 'Arabic'],
       education: 'University of Michigan',
@@ -580,7 +580,7 @@ export const clinicConfig = {
       category: 'Endodontics',
       bio: 'Painless single-visit microscopic root care and regenerative pulp therapies.',
       practicingSince: 2017,
-      image: '/images/doc-17.jpg',
+      image: '/images/doc-17.webp',
       credentials: ['DDS, UCLA', 'Board-Eligible Endodontist'],
       languages: ['English', 'Portuguese'],
       education: 'UCLA School of Dentistry',
@@ -711,9 +711,9 @@ export const clinicConfig = {
       ],
       quote: '“I finally smile in every photo without holding back—and nobody can tell I have veneers.”',
       duration: '10 days · 2 visits',
-      beforeImage: '/images/before-1.jpg',
-      afterImage: '/images/after-1.jpg',
-      patientImage: '/images/patient-1.jpg',
+      beforeImage: '/images/before-1-760.webp',
+      afterImage: '/images/after-1-760.webp',
+      patientImage: '/images/patient-1-760.webp',
     },
     {
       id: 'case-2',
@@ -729,9 +729,9 @@ export const clinicConfig = {
       ],
       quote: '“Clients never noticed my aligners on video calls, and the final symmetry exceeded my expectations.”',
       duration: '5 months',
-      beforeImage: '/images/before-2.jpg',
-      afterImage: '/images/after-2.jpg',
-      patientImage: '/images/patient-2.jpg',
+      beforeImage: '/images/before-2-760.webp',
+      afterImage: '/images/after-2-760.webp',
+      patientImage: '/images/patient-2-760.webp',
     },
     {
       id: 'case-3',
@@ -747,9 +747,9 @@ export const clinicConfig = {
       ],
       quote: '“Zero surgical pain and the ceramic crown matches my surrounding teeth down to the finest detail.”',
       duration: '1-day placement',
-      beforeImage: '/images/before-3.jpg',
-      afterImage: '/images/after-3.jpg',
-      patientImage: '/images/patient-3.jpg',
+      beforeImage: '/images/before-3-760.webp',
+      afterImage: '/images/after-3-760.webp',
+      patientImage: '/images/patient-3-760.webp',
     },
     {
       id: 'case-4',
@@ -765,9 +765,9 @@ export const clinicConfig = {
       ],
       quote: '“Sixty minutes on my lunch break and zero zingers—my teeth look naturally luminous.”',
       duration: '60 minutes',
-      beforeImage: '/images/before-4.jpg',
-      afterImage: '/images/after-4.jpg',
-      patientImage: '/images/patient-4.jpg',
+      beforeImage: '/images/before-4-760.webp',
+      afterImage: '/images/after-4-760.webp',
+      patientImage: '/images/patient-4-760.webp',
     },
   ] satisfies TestimonialCase[],
 
@@ -815,8 +815,20 @@ export const clinicConfig = {
   ] satisfies PricingTier[],
 
   avatars: [
-    '/images/patient-1.jpg',
-    '/images/patient-2.jpg',
-    '/images/patient-3.jpg',
+    '/images/avatar-1.webp',
+    '/images/avatar-2.webp',
+    '/images/avatar-3.webp',
   ],
 };
+
+export function getResponsiveWebpSrcSet(url760or640: string): string {
+  if (url760or640.endsWith('-760.webp')) {
+    const base = url760or640.slice(0, -9);
+    return `${base}-480.webp 480w, ${base}-760.webp 760w`;
+  }
+  if (url760or640.endsWith('-640.webp')) {
+    const base = url760or640.slice(0, -9);
+    return `${base}-380.webp 380w, ${base}-640.webp 640w`;
+  }
+  return url760or640;
+}

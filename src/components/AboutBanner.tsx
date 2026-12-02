@@ -54,9 +54,14 @@ export function AboutBanner() {
       <div className="relative overflow-hidden rounded-[32px] bg-[#12417D] text-white shadow-[0_24px_70px_rgba(18,65,125,0.2)]">
         {/* Clinic operatory interior under rich royal-blue duotone gradient overlay */}
         <img
-          src="/images/about-clinic-bg.jpg"
+          src="/images/about-clinic-bg-1280.webp"
+          srcSet="/images/about-clinic-bg-640.webp 640w, /images/about-clinic-bg-1280.webp 1280w"
+          sizes="(max-width: 768px) 94vw, 1280px"
+          width={1280}
+          height={714}
           alt={`${clinicConfig.brand.name} luxury clinical suite interior`}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#12417D]/92 via-[#144685]/88 to-[#1E5CA8]/82" />

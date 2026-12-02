@@ -95,13 +95,16 @@ export function SpecialistsPage() {
               className="group flex cursor-pointer flex-col overflow-hidden rounded-[26px] border border-[#144685]/15 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="relative h-72 overflow-hidden bg-[#EEF4FB]">
-                <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#144685] backdrop-blur-md">
+                <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#144685] lg:bg-white/90 lg:backdrop-blur-md">
                   {doc.role}
                 </span>
                 <img
                   src={doc.image}
                   alt={doc.name}
+                  width={480}
+                  height={560}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -135,6 +138,9 @@ export function SpecialistsPage() {
               <img
                 src={activeDoc.image}
                 alt={activeDoc.name}
+                width={480}
+                height={560}
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_14%]"
               />
               <button

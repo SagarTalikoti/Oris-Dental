@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { clinicConfig, TestimonialCase } from '../config/clinicConfig';
+import { clinicConfig, getResponsiveWebpSrcSet, TestimonialCase } from '../config/clinicConfig';
 
 const CATEGORIES: TestimonialCase['category'][] = [
   'Aesthetic dentistry',
@@ -61,7 +61,13 @@ export function BeforeAfterSlider({
       {/* After Image (Full Background) */}
       <img
         src={afterImage}
+        srcSet={getResponsiveWebpSrcSet(afterImage)}
+        sizes="(max-width: 1023px) 92vw, 520px"
+        width={760}
+        height={600}
         alt={`${label} after treatment`}
+        loading="lazy"
+        decoding="async"
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -69,7 +75,13 @@ export function BeforeAfterSlider({
       {/* Before Image (Clipped to left side via GPU-composited clip-path) */}
       <img
         src={beforeImage}
+        srcSet={getResponsiveWebpSrcSet(beforeImage)}
+        sizes="(max-width: 1023px) 92vw, 520px"
+        width={760}
+        height={600}
         alt={`${label} before treatment`}
+        loading="lazy"
+        decoding="async"
         draggable={false}
         style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
         className="absolute inset-0 h-full w-full object-cover"
@@ -109,7 +121,7 @@ export function TestimonialsSlider() {
   const next = () => setActiveIdx((i) => (i + 1) % cases.length);
 
   return (
-    <section id="results" className="mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
+    <section id="results" className="section-lazy mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24">
       {/* Header */}
       <div className="mx-auto max-w-2xl text-center">
         <span className="text-xs font-bold tracking-[0.2em] text-[#1E5CA8] uppercase">
@@ -202,8 +214,13 @@ export function TestimonialsSlider() {
             <div className="overflow-hidden rounded-[26px] border border-[#144685]/10 bg-white shadow-sm">
               <img
                 src={current.patientImage}
+                srcSet={getResponsiveWebpSrcSet(current.patientImage)}
+                sizes="(max-width: 1023px) 92vw, 340px"
+                width={760}
+                height={520}
                 alt={current.patientName}
                 loading="lazy"
+                decoding="async"
                 className="h-64 w-full object-cover object-top"
               />
               <div className="p-5">

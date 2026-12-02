@@ -103,7 +103,13 @@ export function AboutPage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           <div className="overflow-hidden rounded-[28px] lg:col-span-7">
             <img
-              src="/images/about-clinic-bg.jpg"
+              src="/images/about-clinic-bg-1280.webp"
+              srcSet="/images/about-clinic-bg-640.webp 640w, /images/about-clinic-bg-1280.webp 1280w"
+              sizes="(max-width: 768px) 94vw, 800px"
+              width={1280}
+              height={714}
+              loading="lazy"
+              decoding="async"
               alt={`${clinicConfig.brand.name} private clinical suite`}
               className="h-80 w-full object-cover sm:h-96"
             />

@@ -21,7 +21,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 70);
+    const onScroll = () => {
+      const next = window.scrollY > 70;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -41,10 +44,10 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div
-          className={`flex items-center justify-between rounded-full transition-all duration-300 ${
+          className={`flex items-center justify-between rounded-full transition-colors duration-200 ${
             isHeroTransparent
               ? 'bg-transparent px-4 py-2 text-white sm:px-6'
-              : 'border border-[#144685]/12 bg-white/88 px-4 py-2.5 text-[#0F2442] shadow-[0_12px_32px_rgba(15,36,66,0.08)] backdrop-blur-xl sm:px-6'
+              : 'border border-[#144685]/12 bg-white/95 px-4 py-2.5 text-[#0F2442] shadow-[0_8px_24px_rgba(15,36,66,0.08)] sm:px-6 lg:bg-white/88 lg:backdrop-blur-xl'
           }`}
         >
           {/* Logo */}
