@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { HeroSection } from '../components/HeroSection';
 
-// Lazy-load below-the-fold homepage sections so initial Hero paints immediately
+// Lazy-load below-the-fold homepage sections only when approaching the viewport
 const AboutBanner = lazy(() =>
   import('../components/AboutBanner').then((m) => ({ default: m.AboutBanner }))
 );
@@ -25,28 +25,81 @@ function SectionPlaceholder({ height }: { height: string }) {
   return <div style={{ minHeight: height }} className="w-full" aria-hidden="true" />;
 }
 
+function DeferredSection({
+  id,
+  height,
+  rootMargin = '320px 0px',
+  children,
+}: {
+  id: string;
+  height: string;
+  rootMargin?: string;
+  children: ReactNode;
+}) {
+  const [mounted, setMounted] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mounted) return;
+    const forceMount = () => setMounted(true);
+    window.addEventListener('oris:force-mount-sections', forceMount);
+
+    const node = hostRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setMounted(true);
+      return () => window.removeEventListener('oris:force-mount-sections', forceMount);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin }
+    );
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('oris:force-mount-sections', forceMount);
+    };
+  }, [mounted, rootMargin]);
+
+  return (
+    <div ref={hostRef} id={mounted ? undefined : id}>
+      {mounted ? (
+        <Suspense fallback={<SectionPlaceholder height={height} />}>{children}</Suspense>
+      ) : (
+        <SectionPlaceholder height={height} />
+      )}
+    </div>
+  );
+}
+
 export function HomePage() {
   return (
     <div>
       <HeroSection />
-      <Suspense fallback={<SectionPlaceholder height="420px" />}>
+      <DeferredSection id="about" height="420px" rootMargin="40px 0px">
         <AboutBanner />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder height="560px" />}>
+      </DeferredSection>
+      <DeferredSection id="services" height="560px">
         <ServicesAccordion />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder height="480px" />}>
+      </DeferredSection>
+      <DeferredSection id="specialists" height="480px">
         <SpecialistsCarousel />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder height="620px" />}>
+      </DeferredSection>
+      <DeferredSection id="calculator" height="620px">
         <TreatmentCalculator />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder height="540px" />}>
+      </DeferredSection>
+      <DeferredSection id="results" height="540px">
         <TestimonialsSlider />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder height="520px" />}>
+      </DeferredSection>
+      <DeferredSection id="consultation" height="520px">
         <ConsultationSection />
-      </Suspense>
+      </DeferredSection>
     </div>
   );
 }

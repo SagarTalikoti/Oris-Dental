@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useMotionValue, animate, useReducedMotion } from 'framer-motion';
 import { clinicConfig } from '../config/clinicConfig';
 
 function OdometerStat({
@@ -12,32 +11,53 @@ function OdometerStat({
   label: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-  const prefersReduced = useReducedMotion();
-  const motionVal = useMotionValue(0);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [display, setDisplay] = useState(prefersReduced ? value : 0);
 
   useEffect(() => {
-    if (!inView) return;
     if (prefersReduced) {
       setDisplay(value);
       return;
     }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setDisplay(value);
+      return;
+    }
 
-    const controls = animate(motionVal, value, {
-      type: 'spring',
-      stiffness: 65,
-      damping: 20,
-      mass: 1,
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, value, motionVal, prefersReduced]);
+    let rafId = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        const duration = 900;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplay(Math.round(value * eased));
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          }
+        };
+        rafId = requestAnimationFrame(tick);
+      },
+      { rootMargin: '-40px 0px' }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [value, prefersReduced]);
 
   return (
     <div
       ref={ref}
-      className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md transition-colors hover:bg-white/15 sm:p-6"
+      className="rounded-2xl border border-white/15 bg-white/12 p-5 transition-colors hover:bg-white/16 lg:bg-white/10 lg:backdrop-blur-md sm:p-6"
     >
       <div className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
         {display.toLocaleString('en-US')}
@@ -79,7 +99,7 @@ export function AboutBanner() {
             </div>
 
             <div className="shrink-0">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#E1FC69] uppercase backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#E1FC69] uppercase lg:backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E1FC69]" />
                 ABOUT US
               </span>

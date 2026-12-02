@@ -32,6 +32,7 @@ export function ClinicProvider({ children }: { children: React.ReactNode }) {
     if (prefill) {
       setBookingPrefill(prefill);
     }
+    window.dispatchEvent(new CustomEvent('oris:force-mount-sections'));
     const el = document.getElementById('consultation');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });

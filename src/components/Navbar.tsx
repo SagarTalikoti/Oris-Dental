@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { clinicConfig } from '../config/clinicConfig';
 import { BrandMark } from './BrandMark';
@@ -115,7 +114,7 @@ export function Navbar() {
               aria-label="Toggle navigation menu"
               className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors lg:hidden ${
                 isHeroTransparent
-                  ? 'bg-white/20 text-white backdrop-blur-md hover:bg-white/30'
+                  ? 'bg-white/25 text-white hover:bg-white/35'
                   : 'bg-[#F4F8FD] text-[#0F2442] hover:bg-[#E6EFFA]'
               }`}
             >
@@ -125,42 +124,34 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="mx-4 mt-2 rounded-[28px] border border-[#144685]/12 bg-white/95 p-5 shadow-2xl backdrop-blur-xl lg:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-2xl px-4 py-3 text-base font-semibold text-[#0F2442] transition-colors hover:bg-[#F4F8FD]"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-4 flex items-center justify-end border-t border-[#144685]/10 pt-4">
+      {/* Mobile Drawer (CSS-only so Navbar stays free of Framer Motion on initial load) */}
+      {mobileOpen && (
+        <div className="mx-4 mt-2 rounded-[28px] border border-[#144685]/12 bg-white p-5 shadow-2xl transition-opacity duration-150 lg:hidden">
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => (
               <Link
-                to="/contact"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#144685] py-2.5 pr-2.5 pl-4 text-sm font-semibold text-white"
+                key={item.to}
+                to={item.to}
+                className="rounded-2xl px-4 py-3 text-base font-semibold text-[#0F2442] transition-colors hover:bg-[#F4F8FD]"
               >
-                <span>Contacts</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E1FC69] text-[#111827]">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+                {item.label}
               </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center justify-end border-t border-[#144685]/10 pt-4">
+            <Link
+              to="/contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#144685] py-2.5 pr-2.5 pl-4 text-sm font-semibold text-white"
+            >
+              <span>Contacts</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E1FC69] text-[#111827]">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
