@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Calendar, PhoneCall } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { clinicConfig } from '../config/clinicConfig';
@@ -7,9 +8,26 @@ export function StickyMobileBar() {
   const { scrollToConsultation } = useClinic();
   const location = useLocation();
   const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+  const [visible, setVisible] = useState(!isHome);
+
+  useEffect(() => {
+    const update = () => {
+      if (!isHome) {
+        setVisible(true);
+      } else {
+        setVisible(window.scrollY > 560);
+      }
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [isHome]);
+
+  if (!visible) return null;
 
   const handleBook = () => {
-    if (location.pathname === '/') {
+    if (isHome) {
       scrollToConsultation();
     } else {
       navigate('/contact');
